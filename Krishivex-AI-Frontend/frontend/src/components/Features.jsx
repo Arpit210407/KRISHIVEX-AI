@@ -1,4 +1,4 @@
-import "./Features.css";
+import "./features.css";
 import { useNavigate } from "react-router-dom";
 
 function Features() {

@@ -5,7 +5,7 @@ import Sidebar from "../../components/seller/Sidebar";
 import Navbar from "../../components/seller/Navbar";
 import api from "../../services/api";
 
-import "../../Styles/seller/Inventory.css";
+import "../../Styles/seller/inventory.css";
 
 function Inventory() {
 
