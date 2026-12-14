@@ -1,5 +1,5 @@
 const CropRecommendation =
-  require("../models/CropRecommendation");
+  require("../models/cropRecommendation");
 
 const Activity =
   require("../models/Activity");
