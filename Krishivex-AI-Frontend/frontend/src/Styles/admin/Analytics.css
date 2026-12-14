@@ -1,0 +1,36 @@
+.analytics-page{
+    padding:25px;
+    background:#f5f7fb;
+    min-height:100vh;
+}
+
+.analytics-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.analytics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.analytics-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.analytics-card h2{
+    color:#16a34a;
+}
+
+.analytics-summary{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+}

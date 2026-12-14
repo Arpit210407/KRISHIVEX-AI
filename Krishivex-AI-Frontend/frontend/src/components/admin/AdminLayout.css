@@ -1,0 +1,35 @@
+.admin-layout{
+    display:flex;
+    min-height:100vh;
+    background:#f5f7fb;
+}
+
+.admin-main{
+
+    margin-left:270px;
+
+    width:calc(100% - 270px);
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+}
+
+.admin-content{
+
+    flex:1;
+
+    width:100%;
+
+    max-width:100%;
+
+    padding:25px;
+
+    overflow-x:auto;
+
+}

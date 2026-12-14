@@ -1,0 +1,13 @@
+{
+    "project": "KRISHIVEX-AI",
+    "crop": "RICE",
+    "predicted_yield": 1.6525,
+    "unit": "dataset yield unit",
+    "predicted_log_yield": 0.975511,
+    "model_type": "crop_specific",
+    "model": "rice.joblib",
+    "quality": "EXCELLENT",
+    "confidence": "HIGH",
+    "test_log_r2": 0.7827864715909483,
+    "message": "Historical test Log R\u00b2 = 0.7828"
+}

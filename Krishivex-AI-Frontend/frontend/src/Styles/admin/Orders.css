@@ -1,0 +1,865 @@
+/* =====================================
+   ADMIN ORDERS PAGE
+===================================== */
+
+.admin-orders-page{
+    padding:30px;
+    background:#f5f7fb;
+    min-height:100vh;
+}
+
+/* =====================================
+   PAGE HEADER
+===================================== */
+
+.admin-page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.admin-page-header h1{
+    font-size:34px;
+    color:#1e293b;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.admin-page-header p{
+    color:#64748b;
+    font-size:16px;
+}
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.admin-search-bar{
+    margin-bottom:30px;
+}
+
+.admin-search-bar input{
+    width:100%;
+    max-width:450px;
+    padding:14px 18px;
+    border:1px solid #dbe4ee;
+    border-radius:12px;
+    background:#fff;
+    outline:none;
+    font-size:15px;
+    transition:.3s;
+}
+
+.admin-search-bar input:focus{
+    border-color:#16a34a;
+    box-shadow:0 0 0 3px rgba(22,163,74,.15);
+}
+
+/* =====================================
+   STATS
+===================================== */
+
+.admin-stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h4{
+    color:#64748b;
+    margin-bottom:10px;
+    font-size:15px;
+}
+
+.stat-card h2{
+    font-size:30px;
+    color:#0f172a;
+}
+
+.stat-card.approved{
+    border-left:5px solid #16a34a;
+}
+
+.stat-card.pending{
+    border-left:5px solid #f59e0b;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.orders-table-container{
+    background:#fff;
+    border-radius:18px;
+    overflow:auto;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1100px;
+}
+
+.orders-table thead{
+    background:#16a34a;
+}
+
+.orders-table thead th{
+    color:#fff;
+    padding:16px;
+    text-align:left;
+    font-size:14px;
+    font-weight:600;
+}
+
+.orders-table tbody td{
+    padding:16px;
+    border-bottom:1px solid #edf2f7;
+    color:#475569;
+    font-size:14px;
+}
+
+.orders-table tbody tr:hover{
+    background:#f8fafc;
+}
+
+/* =====================================
+   PAYMENT BADGES
+===================================== */
+
+.payment{
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.payment.paid{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.payment.pending{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+/* =====================================
+   STATUS SELECT
+===================================== */
+
+.status-select{
+    padding:8px 12px;
+    border-radius:8px;
+    border:1px solid #d1d5db;
+    background:#fff;
+    outline:none;
+    cursor:pointer;
+    min-width:120px;
+}
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.order-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.order-actions button{
+    border:none;
+    border-radius:8px;
+    padding:8px 14px;
+    cursor:pointer;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.view-btn{
+    background:#2563eb;
+}
+
+.view-btn:hover{
+    background:#1d4ed8;
+}
+
+.invoice-btn{
+    background:#7c3aed;
+}
+
+.invoice-btn:hover{
+    background:#6d28d9;
+}
+
+.delete-btn{
+    background:#dc2626;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+/* =====================================
+   SUMMARY SECTION
+===================================== */
+
+.summary-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:35px;
+}
+
+.summary-card{
+    background:#ffffff;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    position:relative;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.summary-card:hover{
+    transform:translateY(-5px);
+}
+
+.summary-card h3{
+    color:#64748b;
+    font-size:15px;
+    margin-bottom:12px;
+}
+
+.summary-card h1{
+    color:#0f172a;
+    font-size:30px;
+}
+
+.summary-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+    background:#16a34a;
+}
+
+.approved-card::before{
+    background:#16a34a;
+}
+
+.pending-card::before{
+    background:#f59e0b;
+}
+
+.value-card::before{
+    background:#2563eb;
+}
+
+/* =====================================
+   LOADING
+===================================== */
+
+.admin-loading{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:70vh;
+}
+
+.admin-loading h2{
+    font-size:30px;
+    color:#16a34a;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.empty-orders{
+    background:#fff;
+    padding:70px 30px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.empty-orders h2{
+    color:#334155;
+    margin-bottom:10px;
+}
+
+.empty-orders p{
+    color:#64748b;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+.orders-table-container::-webkit-scrollbar{
+    width:8px;
+    height:8px;
+}
+
+.orders-table-container::-webkit-scrollbar-thumb{
+    background:#16a34a;
+    border-radius:20px;
+}
+
+.orders-table-container::-webkit-scrollbar-track{
+    background:#edf2f7;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width:992px){
+
+.admin-page-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.admin-stats-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.summary-section{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media (max-width:768px){
+
+.admin-orders-page{
+    padding:20px;
+}
+
+.admin-page-header h1{
+    font-size:28px;
+}
+
+.admin-stats-grid{
+    grid-template-columns:1fr;
+}
+
+.summary-section{
+    grid-template-columns:1fr;
+}
+
+.order-actions{
+    flex-direction:column;
+}
+
+.order-actions button{
+    width:100%;
+}
+
+.status-select{
+    width:100%;
+}
+
+}
+
+@media (max-width:480px){
+
+.admin-page-header h1{
+    font-size:24px;
+}
+
+.stat-card{
+    padding:20px;
+}
+
+.stat-card h2{
+    font-size:26px;
+}
+
+.summary-card{
+    padding:20px;
+}
+
+.summary-card h1{
+    font-size:26px;
+}
+
+.orders-table thead th,
+.orders-table tbody td{
+    padding:12px;
+    font-size:13px;
+}
+
+}
+/* ===================================================
+   ORDERS PAGE
+=================================================== */
+
+.orders-page{
+    padding:30px;
+    background:#f5f7fb;
+    min-height:100vh;
+}
+
+/* ===================================================
+   PAGE HEADER
+=================================================== */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.page-header h1{
+    margin:0;
+    color:#1f2937;
+    font-size:32px;
+    font-weight:700;
+}
+
+.page-header p{
+    margin-top:8px;
+    color:#6b7280;
+    font-size:15px;
+}
+
+.refresh-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.refresh-btn:hover{
+    background:#1d4ed8;
+}
+
+/* ===================================================
+   STATS
+=================================================== */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card h4{
+    margin:0;
+    color:#6b7280;
+    font-size:14px;
+}
+
+.stat-card h2{
+    margin-top:12px;
+    color:#111827;
+    font-size:28px;
+}
+
+.pending{
+    border-left:5px solid #f59e0b;
+}
+
+.confirmed{
+    border-left:5px solid #2563eb;
+}
+
+.packed{
+    border-left:5px solid #8b5cf6;
+}
+
+.shipped{
+    border-left:5px solid #06b6d4;
+}
+
+.delivered{
+    border-left:5px solid #22c55e;
+}
+
+.cancelled{
+    border-left:5px solid #ef4444;
+}
+
+.revenue{
+    border-left:5px solid #10b981;
+}
+
+/* ===================================================
+   TOOLBAR
+=================================================== */
+
+.toolbar{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+
+.toolbar input{
+    flex:1;
+    min-width:280px;
+    padding:12px 15px;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    outline:none;
+    font-size:15px;
+}
+
+.toolbar input:focus{
+    border-color:#2563eb;
+}
+
+.toolbar select{
+    min-width:220px;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    padding:12px;
+    cursor:pointer;
+}
+
+/* ===================================================
+   TABLE
+=================================================== */
+
+.table-container{
+    background:#fff;
+    border-radius:16px;
+    overflow:auto;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.orders-table thead{
+    background:#f3f4f6;
+}
+
+.orders-table th{
+    padding:16px;
+    text-align:left;
+    color:#374151;
+    font-size:14px;
+}
+
+.orders-table td{
+    padding:16px;
+    border-top:1px solid #f0f0f0;
+    vertical-align:middle;
+}
+
+.orders-table tbody tr:hover{
+    background:#fafafa;
+}
+
+.empty-row{
+    text-align:center;
+    color:#6b7280;
+    padding:50px;
+}
+
+/* ===================================================
+   STATUS BADGES
+=================================================== */
+
+.status-badge{
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:40px;
+    color:#fff;
+    font-size:12px;
+    font-weight:600;
+}
+
+.status-badge.pending{
+    background:#f59e0b;
+}
+
+.status-badge.confirmed{
+    background:#2563eb;
+}
+
+.status-badge.packed{
+    background:#8b5cf6;
+}
+
+.status-badge.shipped{
+    background:#06b6d4;
+}
+
+.status-badge.delivered{
+    background:#22c55e;
+}
+
+.status-badge.cancelled{
+    background:#ef4444;
+}
+
+/* ===================================================
+   ACTION BUTTONS
+=================================================== */
+
+.action-buttons{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.view-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.view-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+.status-select{
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    padding:8px;
+    cursor:pointer;
+}
+
+/* ===================================================
+   LOADING
+=================================================== */
+
+.loading-screen{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:70vh;
+    font-size:24px;
+    font-weight:bold;
+    color:#2563eb;
+}
+/* ===========================
+   SEARCH & FILTER BAR
+=========================== */
+
+.toolbar{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:#ffffff;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+    margin-bottom:25px;
+    border:1px solid #eef2f7;
+}
+
+.toolbar input{
+    flex:1;
+    height:55px;
+    border:2px solid #e5e7eb;
+    border-radius:14px;
+    padding:0 20px;
+    font-size:16px;
+    background:#fafafa;
+    transition:.3s;
+}
+
+.toolbar input:focus{
+    outline:none;
+    border-color:#22c55e;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(34,197,94,.15);
+}
+
+.toolbar select{
+    width:220px;
+    height:55px;
+    border:2px solid #e5e7eb;
+    border-radius:14px;
+    padding:0 15px;
+    font-size:15px;
+    background:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.toolbar select:hover{
+    border-color:#22c55e;
+}
+.table-container{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+    border:1px solid #edf2f7;
+}
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.orders-table thead{
+    background:linear-gradient(90deg,#f0fdf4,#ecfeff);
+}
+
+.orders-table th{
+    padding:20px;
+    font-size:15px;
+    color:#374151;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+.orders-table td{
+    padding:20px;
+    border-top:1px solid #edf2f7;
+    font-size:15px;
+}
+
+.orders-table tbody tr{
+    transition:.25s;
+}
+
+.orders-table tbody tr:hover{
+    background:#f8fffb;
+    transform:scale(1.002);
+}
+.status-badge{
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    color:#fff;
+    display:inline-block;
+}
+
+.status-badge.pending{
+    background:#f59e0b;
+}
+
+.status-badge.confirmed{
+    background:#2563eb;
+}
+
+.status-badge.packed{
+    background:#8b5cf6;
+}
+
+.status-badge.shipped{
+    background:#06b6d4;
+}
+
+.status-badge.delivered{
+    background:#16a34a;
+}
+
+.status-badge.cancelled{
+    background:#ef4444;
+}
+.action-buttons{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.view-btn,
+.delete-btn{
+    border:none;
+    border-radius:10px;
+    padding:10px 16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.view-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.view-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+.status-select{
+    height:40px;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    padding:0 10p
+}
+.empty-row{
+    height:180px;
+    text-align:center;
+    color:#6b7280;
+    font-size:20px;
+    font-weight:600;
+}

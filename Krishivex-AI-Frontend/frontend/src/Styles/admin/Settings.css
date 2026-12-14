@@ -1,0 +1,38 @@
+.settings-page{
+    padding:25px;
+    background:#f5f7fb;
+}
+
+.settings-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    max-width:800px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    width:100%;
+    padding:10px;
+}
+
+.checkbox-group{
+    margin:20px 0;
+}
+
+.save-btn{
+    background:#16a34a;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+}

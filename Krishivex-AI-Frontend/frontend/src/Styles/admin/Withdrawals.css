@@ -1,0 +1,24 @@
+.withdrawals-page{
+    padding:25px;
+    background:#f5f7fb;
+}
+
+.withdrawals-table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+.withdrawals-table th{
+    background:#16a34a;
+    color:white;
+}
+
+.withdrawals-table td,
+.withdrawals-table th{
+    padding:14px;
+}
+
+.withdrawals-table button{
+    margin-right:8px;
+}

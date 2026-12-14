@@ -1,0 +1,165 @@
+.schedule-page{
+    padding:30px;
+}
+
+.schedule-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.header-buttons button{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#16a34a;
+    color:white;
+    cursor:pointer;
+}
+
+.schedule-table{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.schedule-table table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.schedule-table th{
+    background:#16a34a;
+    color:white;
+    padding:18px;
+}
+
+.schedule-table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+}
+
+.schedule-table tr:hover{
+    background:#f8fafc;
+}
+
+.enabled,
+.disabled{
+    border:none;
+    border-radius:20px;
+    padding:8px 14px;
+    cursor:pointer;
+}
+
+.enabled{
+    background:#DCFCE7;
+    color:#15803D;
+}
+
+.disabled{
+    background:#FEE2E2;
+    color:#DC2626;
+}
+
+.edit-btn,
+.delete-btn{
+    border:none;
+    padding:8px;
+    margin-right:8px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.edit-btn{
+    background:#2563EB;
+    color:white;
+}
+
+.delete-btn{
+    background:#DC2626;
+    color:white;
+}
+
+.schedule-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-card{
+    width:420px;
+    background:white;
+    padding:25px;
+    border-radius:16px;
+}
+
+.modal-card h2{
+    margin-bottom:20px;
+}
+
+.modal-card select,
+.modal-card input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+}
+
+.modal-buttons button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.modal-buttons button:first-child{
+    background:#16a34a;
+    color:white;
+}
+
+.modal-buttons button:last-child{
+    background:#e5e7eb;
+}
+
+@media(max-width:768px){
+
+.schedule-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.header-buttons{
+    width:100%;
+    flex-direction:column;
+}
+
+.modal-card{
+    width:95%;
+}
+
+.schedule-table{
+    overflow:auto;
+}
+
+}

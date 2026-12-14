@@ -1,0 +1,678 @@
+    
+"""
+======================================================================
+KRISHIVEX-AI
+ML PREDICTION API
+======================================================================
+
+Endpoints:
+
+GET  /api/health
+GET  /api/crops
+GET  /api/model-info
+POST /api/predict/yield
+
+Run:
+
+python .\ml\api.py
+
+API:
+
+http://127.0.0.1:8001
+
+======================================================================
+"""
+
+from pathlib import Path
+import sys
+import traceback
+
+from flask import Flask, jsonify, request
+from flask_cors import CORS
+
+
+# ====================================================================
+# PROJECT PATH
+# ====================================================================
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+ML_DIR = (
+    PROJECT_ROOT
+    / "ml"
+)
+
+
+# ====================================================================
+# IMPORT PREDICTION ENGINE
+# ====================================================================
+
+sys.path.insert(
+    0,
+    str(ML_DIR)
+)
+
+try:
+
+    from predict_crop_yield import (
+        predict_yield,
+        load_historical_data,
+        load_crop_results,
+        CROP_MODEL_DIR,
+        GLOBAL_MODEL
+    )
+
+    PREDICTOR_AVAILABLE = True
+
+except Exception as error:
+
+    PREDICTOR_AVAILABLE = False
+
+    PREDICTOR_ERROR = str(
+        error
+    )
+
+
+# ====================================================================
+# FLASK APP
+# ====================================================================
+
+app = Flask(
+    __name__
+)
+
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": "*"
+        }
+    }
+)
+
+
+# ====================================================================
+# BASIC CONFIG
+# ====================================================================
+
+app.config[
+    "JSON_SORT_KEYS"
+] = False
+
+
+# ====================================================================
+# HELPER
+# ====================================================================
+
+def success_response(
+    data,
+    status_code=200
+):
+
+    response = {
+        "success": True,
+        "data": data
+    }
+
+    return jsonify(
+        response
+    ), status_code
+
+
+def error_response(
+    message,
+    status_code=400,
+    details=None
+):
+
+    response = {
+        "success": False,
+        "error": message
+    }
+
+    if details is not None:
+
+        response[
+            "details"
+        ] = details
+
+    return jsonify(
+        response
+    ), status_code
+
+
+# ====================================================================
+# HEALTH CHECK
+# ====================================================================
+
+@app.route(
+    "/api/health",
+    methods=["GET"]
+)
+def health():
+
+    dataset_exists = (
+        (
+            ML_DIR
+            / "district"
+            / "district_historical_ml_dataset.csv"
+        )
+        .exists()
+    )
+
+    crop_models_exists = (
+        CROP_MODEL_DIR.exists()
+        if PREDICTOR_AVAILABLE
+        else False
+    )
+
+    global_model_exists = (
+        GLOBAL_MODEL.exists()
+        if PREDICTOR_AVAILABLE
+        else False
+    )
+
+    return success_response({
+
+        "service":
+            "KRISHIVEX-AI ML API",
+
+        "status":
+            "running",
+
+        "predictor":
+            "available"
+            if PREDICTOR_AVAILABLE
+            else "unavailable",
+
+        "historical_dataset":
+            dataset_exists,
+
+        "crop_models":
+            crop_models_exists,
+
+        "global_model":
+            global_model_exists
+
+    })
+
+
+# ====================================================================
+# HOME
+# ====================================================================
+
+@app.route(
+    "/",
+    methods=["GET"]
+)
+def home():
+
+    return success_response({
+
+        "project":
+            "KRISHIVEX-AI",
+
+        "service":
+            "Crop Yield Prediction API",
+
+        "version":
+            "1.0.0",
+
+        "endpoints": [
+
+            "GET /api/health",
+
+            "GET /api/crops",
+
+            "GET /api/model-info",
+
+            "POST /api/predict/yield"
+
+        ]
+
+    })
+
+
+# ====================================================================
+# GET AVAILABLE CROPS
+# ====================================================================
+
+@app.route(
+    "/api/crops",
+    methods=["GET"]
+)
+def get_crops():
+
+    if not PREDICTOR_AVAILABLE:
+
+        return error_response(
+            "Prediction engine unavailable.",
+            500,
+            PREDICTOR_ERROR
+        )
+
+    try:
+
+        # ------------------------------------------------------------
+        # Get crop-specific models
+        # ------------------------------------------------------------
+
+        crop_models = []
+
+        if CROP_MODEL_DIR.exists():
+
+            for model_file in sorted(
+                CROP_MODEL_DIR.glob(
+                    "*.joblib"
+                )
+            ):
+
+                # Metadata files are not crop models
+                if model_file.name.endswith(
+                    "_metadata.joblib"
+                ):
+
+                    continue
+
+                crop_name = (
+                    model_file.stem
+                    .replace(
+                        "_",
+                        " "
+                    )
+                    .upper()
+                )
+
+                crop_models.append(
+                    crop_name
+                )
+
+        return success_response({
+
+            "count":
+                len(crop_models),
+
+            "crops":
+                crop_models
+
+        })
+
+    except Exception as error:
+
+        return error_response(
+            "Could not load crop list.",
+            500,
+            str(error)
+        )
+
+
+# ====================================================================
+# MODEL INFORMATION
+# ====================================================================
+
+@app.route(
+    "/api/model-info",
+    methods=["GET"]
+)
+def model_info():
+
+    if not PREDICTOR_AVAILABLE:
+
+        return error_response(
+            "Prediction engine unavailable.",
+            500,
+            PREDICTOR_ERROR
+        )
+
+    try:
+
+        results_df = (
+            load_crop_results()
+        )
+
+        if results_df.empty:
+
+            return success_response({
+
+                "individual_models":
+                    0,
+
+                "results_available":
+                    False
+
+            })
+
+        # ------------------------------------------------------------
+        # Best model per crop
+        # ------------------------------------------------------------
+
+        best_models = (
+            results_df
+            .sort_values(
+                "test_log_r2",
+                ascending=False
+            )
+            .groupby(
+                "crop",
+                as_index=False
+            )
+            .first()
+        )
+
+        models = []
+
+        for _, row in best_models.iterrows():
+
+            score = float(
+                row["test_log_r2"]
+            )
+
+            if score >= 0.75:
+
+                quality = "EXCELLENT"
+                confidence = "HIGH"
+
+            elif score >= 0.50:
+
+                quality = "GOOD"
+                confidence = "MEDIUM-HIGH"
+
+            elif score >= 0.20:
+
+                quality = "MODERATE"
+                confidence = "MEDIUM"
+
+            else:
+
+                quality = "WEAK"
+                confidence = "LOW"
+
+            models.append({
+
+                "crop":
+                    str(row["crop"]),
+
+                "model":
+                    str(row["model"]),
+
+                "test_log_r2":
+                    round(
+                        score,
+                        4
+                    ),
+
+                "test_log_mae":
+                    round(
+                        float(
+                            row["test_log_mae"]
+                        ),
+                        4
+                    ),
+
+                "test_mae":
+                    round(
+                        float(
+                            row["test_mae"]
+                        ),
+                        4
+                    ),
+
+                "quality":
+                    quality,
+
+                "confidence":
+                    confidence
+
+            })
+
+        return success_response({
+
+            "individual_models":
+                len(models),
+
+            "models":
+                models
+
+        })
+
+    except Exception as error:
+
+        return error_response(
+            "Could not load model information.",
+            500,
+            str(error)
+        )
+
+
+# ====================================================================
+# PREDICT YIELD
+# ====================================================================
+
+@app.route(
+    "/api/predict/yield",
+    methods=["POST"]
+)
+def predict_yield_api():
+
+    if not PREDICTOR_AVAILABLE:
+
+        return error_response(
+            "Prediction engine unavailable.",
+            500,
+            PREDICTOR_ERROR
+        )
+
+    # ---------------------------------------------------------------
+    # JSON body
+    # ---------------------------------------------------------------
+
+    data = request.get_json(
+        silent=True
+    )
+
+    if data is None:
+
+        return error_response(
+            "Request body must be valid JSON."
+        )
+
+    if not isinstance(
+        data,
+        dict
+    ):
+
+        return error_response(
+            "JSON body must be an object."
+        )
+
+    # ---------------------------------------------------------------
+    # Crop
+    # ---------------------------------------------------------------
+
+    crop = data.get(
+        "crop"
+    )
+
+    if crop is None:
+
+        return error_response(
+            "Missing required field: crop"
+        )
+
+    crop = (
+        str(crop)
+        .strip()
+        .upper()
+    )
+
+    if not crop:
+
+        return error_response(
+            "Crop cannot be empty."
+        )
+
+    # ---------------------------------------------------------------
+    # Prediction
+    # ---------------------------------------------------------------
+
+    try:
+
+        result = predict_yield(
+            data,
+            crop
+        )
+
+        return success_response(
+            result
+        )
+
+    except Exception as error:
+
+        print()
+        print(
+            "Prediction API error:"
+        )
+
+        traceback.print_exc()
+
+        return error_response(
+            "Prediction failed.",
+            500,
+            str(error)
+        )
+
+
+# ====================================================================
+# 404
+# ====================================================================
+
+@app.errorhandler(404)
+def not_found(error):
+
+    return error_response(
+        "Endpoint not found.",
+        404
+    )
+
+
+# ====================================================================
+# 405
+# ====================================================================
+
+@app.errorhandler(405)
+def method_not_allowed(error):
+
+    return error_response(
+        "HTTP method not allowed.",
+        405
+    )
+
+
+# ====================================================================
+# GENERAL ERROR
+# ====================================================================
+
+@app.errorhandler(Exception)
+def handle_exception(error):
+
+    print()
+    print(
+        "Unexpected API error:"
+    )
+
+    traceback.print_exc()
+
+    return error_response(
+        "Internal server error.",
+        500,
+        str(error)
+    )
+
+
+# ====================================================================
+# START SERVER
+# ====================================================================
+
+if __name__ == "__main__":
+
+    print()
+    print("=" * 70)
+    print("KRISHIVEX-AI")
+    print("CROP YIELD PREDICTION API")
+    print("=" * 70)
+
+    print()
+
+    print(
+        f"Project root:"
+    )
+
+    print(
+        PROJECT_ROOT
+    )
+
+    print()
+
+    print(
+        "Prediction engine:"
+    )
+
+    if PREDICTOR_AVAILABLE:
+
+        print(
+            "[OK] Available"
+        )
+
+    else:
+
+        print(
+            "[ERROR] Unavailable"
+        )
+
+        print(
+            PREDICTOR_ERROR
+        )
+
+    print()
+
+    print(
+        "API endpoints:"
+    )
+
+    print(
+        "  GET  /api/health"
+    )
+
+    print(
+        "  GET  /api/crops"
+    )
+
+    print(
+        "  GET  /api/model-info"
+    )
+
+    print(
+        "  POST /api/predict/yield"
+    )
+
+    print()
+
+    print(
+        "Server:"
+    )
+
+    print(
+        "  http://127.0.0.1:8001"
+    )
+
+    print()
+
+    print(
+        "=" * 70
+    )
+
+    app.run(
+        host="0.0.0.0",
+        port=8001,
+        debug=True
+    )

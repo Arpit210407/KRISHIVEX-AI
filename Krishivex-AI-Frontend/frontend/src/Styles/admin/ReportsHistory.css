@@ -1,0 +1,185 @@
+.history-page{
+
+    padding:30px;
+
+}
+
+.history-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.history-header button{
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    padding:12px 20px;
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.history-search{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+}
+
+.history-search input{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+}
+
+.history-table{
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+}
+
+.history-table table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.history-table th{
+
+    background:#16a34a;
+
+    color:white;
+
+    padding:16px;
+
+}
+
+.history-table td{
+
+    padding:16px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.history-title,
+
+.history-user,
+
+.history-date{
+
+    display:flex;
+
+    gap:8px;
+
+    align-items:center;
+
+}
+
+.download-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:8px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.delete-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:8px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+}
+
+.download-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.delete-btn:hover{
+
+    background:#b91c1c;
+
+}
+
+@media(max-width:900px){
+
+.history-table{
+
+overflow:auto;
+
+}
+
+.history-header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:20px;
+
+}
+
+}

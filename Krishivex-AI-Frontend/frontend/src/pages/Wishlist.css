@@ -1,0 +1,23 @@
+.wishlist-page{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+.wishlist-title{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.wishlist-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px;
+}
+
+.empty-wishlist{
+    padding:60px;
+    text-align:center;
+    color:#666;
+}

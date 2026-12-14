@@ -1,0 +1,1244 @@
+/* =========================================================
+   KRISHIMITRA
+   SELLER - ADD PRODUCT PAGE
+   COMPLETE NEW CSS
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ROOT LAYOUT
+   ========================================================= */
+
+.seller-upload-layout {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #f4f7f9;
+
+  position: relative;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   SIDEBAR AREA
+   ========================================================= */
+
+.seller-upload-sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 270px;
+
+  z-index: 1000;
+
+  overflow: hidden;
+
+  background: #0f5132;
+}
+
+
+/*
+   Important:
+   This makes the existing Sidebar fill the wrapper.
+*/
+
+.seller-upload-sidebar > * {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================================
+   MAIN AREA
+   ========================================================= */
+
+.seller-upload-main {
+  width: calc(100% - 270px);
+
+  min-height: 100vh;
+
+  margin-left: 270px;
+
+  position: relative;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.seller-upload-navbar {
+  width: 100%;
+
+  position: relative;
+
+  z-index: 100;
+
+  background: #fff;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.upload-product-page {
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+
+  padding: 28px 32px 70px;
+
+  background: #f4f7f9;
+
+  color: #10243e;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.upload-header {
+  width: 100%;
+
+  margin-bottom: 20px;
+}
+
+
+.upload-back-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  height: 38px;
+
+  padding: 0 15px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #d7e0e6;
+
+  border-radius: 8px;
+
+  background: #fff;
+
+  color: #334155;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.upload-back-btn:hover {
+  color: #15803d;
+
+  border-color: #22c55e;
+
+  background: #f0fdf4;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.upload-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+
+.upload-heading-icon {
+  width: 50px;
+  height: 50px;
+
+  min-width: 50px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+
+.upload-heading h1 {
+  margin: 0;
+
+  color: #10243e;
+
+  font-size: 30px;
+
+  line-height: 1.2;
+
+  font-weight: 800;
+}
+
+
+.upload-heading p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   APPROVAL NOTICE
+   ========================================================= */
+
+.approval-box {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 16px 18px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #b7e8c6;
+
+  border-radius: 11px;
+
+  background: #effcf3;
+}
+
+
+.approval-box-icon {
+  width: 36px;
+  height: 36px;
+
+  min-width: 36px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+
+.approval-box h3 {
+  margin: 0 0 4px;
+
+  color: #166534;
+
+  font-size: 14px;
+}
+
+
+.approval-box p {
+  margin: 0;
+
+  color: #527064;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.upload-error {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 15px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 9px;
+
+  background: #fef2f2;
+
+  color: #b91c1c;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   SUCCESS
+   ========================================================= */
+
+.upload-success {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px 15px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #bbf7d0;
+
+  border-radius: 9px;
+
+  background: #f0fdf4;
+
+  color: #15803d;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.product-upload-form {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+}
+
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.upload-section {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  margin: 0 0 18px !important;
+
+  padding: 0 !important;
+
+  border: 1px solid #dce5ea;
+
+  border-radius: 14px;
+
+  background: #fff;
+
+  box-shadow:
+    0 4px 18px rgba(15, 23, 42, 0.05);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.upload-section-title {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 18px 22px;
+
+  border-bottom: 1px solid #e8edf0;
+}
+
+
+.section-icon {
+  width: 35px;
+  height: 35px;
+
+  min-width: 35px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+
+.upload-section-title h2 {
+  margin: 0;
+
+  color: #10243e;
+
+  font-size: 16px;
+
+  font-weight: 750;
+}
+
+
+.upload-section-title p {
+  margin: 3px 0 0;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   PRODUCT FORM GRID
+   ========================================================= */
+
+.product-form-grid {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr) !important;
+
+  gap: 20px !important;
+
+  padding: 22px !important;
+
+  margin: 0 !important;
+}
+
+
+/* =========================================================
+   FULL WIDTH FIELD
+   ========================================================= */
+
+.upload-field-full {
+  grid-column: 1 / -1 !important;
+}
+
+
+/* =========================================================
+   FORM FIELD
+   ========================================================= */
+
+.upload-field {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+
+.upload-field label {
+  color: #334155;
+
+  font-size: 12px;
+
+  font-weight: 650;
+}
+
+
+.upload-field label span {
+  color: #ef4444;
+}
+
+
+/* =========================================================
+   INPUT / SELECT / TEXTAREA
+   ========================================================= */
+
+.upload-field input,
+.upload-field select,
+.upload-field textarea {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  box-sizing: border-box !important;
+
+  margin: 0 !important;
+
+  border: 1px solid #d2dce3;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #fff;
+
+  color: #172033;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.upload-field input,
+.upload-field select {
+  height: 44px;
+
+  padding: 0 13px;
+}
+
+
+.upload-field textarea {
+  min-height: 125px;
+
+  padding: 12px 13px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+
+.upload-field input::placeholder,
+.upload-field textarea::placeholder {
+  color: #9aa9b7;
+}
+
+
+.upload-field input:focus,
+.upload-field select:focus,
+.upload-field textarea:focus {
+  border-color: #22c55e;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+
+.upload-field small {
+  text-align: right;
+
+  color: #94a3b8;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   INVENTORY
+   ========================================================= */
+
+.inventory-form-grid {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr)) !important;
+
+  gap: 20px !important;
+
+  padding: 22px !important;
+}
+
+
+/* =========================================================
+   RUPEE INPUT
+   ========================================================= */
+
+.rupee-input {
+  width: 100%;
+
+  position: relative;
+}
+
+
+.rupee-input > span {
+  position: absolute;
+
+  left: 13px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+.rupee-input input {
+  padding-left: 29px !important;
+}
+
+
+/* =========================================================
+   DELIVERY
+   ========================================================= */
+
+.delivery-check {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin: 20px 22px;
+
+  color: #334155;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.delivery-check input {
+  width: 17px !important;
+
+  height: 17px !important;
+
+  margin: 0 !important;
+
+  accent-color: #16a34a;
+}
+
+
+.delivery-grid {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr)) !important;
+
+  gap: 20px !important;
+
+  padding:
+    0 22px 22px !important;
+}
+
+
+/* =========================================================
+   IMAGE UPLOAD
+   ========================================================= */
+
+.image-upload-area {
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-width: 0 !important;
+
+  display: grid !important;
+
+  grid-template-columns:
+    300px
+    minmax(0, 1fr) !important;
+
+  gap: 22px !important;
+
+  padding: 22px !important;
+}
+
+
+.image-upload-left {
+  width: 100%;
+
+  min-width: 0;
+}
+
+
+.image-upload-box {
+  width: 100%;
+
+  min-height: 150px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  border: 2px dashed #4ade80;
+
+  border-radius: 11px;
+
+  background: #f5fff7;
+
+  color: #16a34a;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.image-upload-box:hover {
+  border-color: #16a34a;
+
+  background: #ecfdf5;
+}
+
+
+.image-upload-box strong {
+  margin-top: 8px;
+
+  color: #166534;
+
+  font-size: 13px;
+}
+
+
+.image-upload-box span {
+  margin-top: 5px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+.hidden-file {
+  display: none !important;
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+   ========================================================= */
+
+.image-preview-container {
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 150px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+}
+
+
+.empty-images {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  width: 100%;
+
+  min-height: 120px;
+
+  border: 1px dashed #d7e1e7;
+
+  border-radius: 10px;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+
+.image-grid {
+  width: 100%;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+
+.image-card {
+  width: 95px;
+
+  height: 95px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid #dbe5e1;
+
+  border-radius: 9px;
+
+  background: #f8fafc;
+}
+
+
+.image-card img {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+.remove-image-btn {
+  position: absolute;
+
+  top: 5px;
+
+  right: 5px;
+
+  width: 24px;
+
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #dc2626;
+
+  color: #fff;
+
+  cursor: pointer;
+}
+
+
+.remove-image-btn:hover {
+  background: #b91c1c;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.upload-actions {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding: 5px 0 25px;
+}
+
+
+.upload-cancel-btn,
+.upload-submit-btn {
+  height: 42px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 20px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+
+.upload-cancel-btn {
+  border: 1px solid #d5dee5;
+
+  background: #fff;
+
+  color: #475569;
+}
+
+
+.upload-cancel-btn:hover {
+  background: #f8fafc;
+}
+
+
+.upload-submit-btn {
+  border: none;
+
+  background: #16a34a;
+
+  color: #fff;
+
+  box-shadow:
+    0 5px 12px rgba(22, 163, 74, 0.18);
+}
+
+
+.upload-submit-btn:hover {
+  background: #15803d;
+
+  transform: translateY(-1px);
+}
+
+
+.upload-cancel-btn:disabled,
+.upload-submit-btn:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.upload-spinner {
+  width: 15px;
+
+  height: 15px;
+
+  border: 2px solid rgba(255,255,255,0.4);
+
+  border-top-color: #fff;
+
+  border-radius: 50%;
+
+  animation:
+    uploadSpin 0.7s linear infinite;
+}
+
+
+@keyframes uploadSpin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* =========================================================
+   PREVENT OLD CSS FROM BREAKING LAYOUT
+   ========================================================= */
+
+.seller-upload-main .upload-product-page,
+.seller-upload-main .product-upload-form,
+.seller-upload-main .upload-section,
+.seller-upload-main .product-form-grid,
+.seller-upload-main .inventory-form-grid,
+.seller-upload-main .delivery-grid,
+.seller-upload-main .image-upload-area {
+  position: relative !important;
+
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+
+  transform: none !important;
+
+  float: none !important;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+  .upload-product-page {
+    padding-left: 38px;
+    padding-right: 38px;
+  }
+
+}
+
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .seller-upload-sidebar {
+    width: 250px;
+  }
+
+  .seller-upload-main {
+    width: calc(100% - 250px);
+
+    margin-left: 250px;
+  }
+
+  .upload-product-page {
+    padding: 24px;
+  }
+
+  .inventory-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .image-upload-area {
+    grid-template-columns:
+      260px
+      minmax(0, 1fr) !important;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .seller-upload-sidebar {
+    width: 230px;
+  }
+
+  .seller-upload-main {
+    width: calc(100% - 230px);
+
+    margin-left: 230px;
+  }
+
+  .product-form-grid {
+    grid-template-columns:
+      1fr !important;
+  }
+
+  .upload-field-full {
+    grid-column: auto !important;
+  }
+
+  .inventory-form-grid {
+    grid-template-columns:
+      1fr !important;
+  }
+
+  .delivery-grid {
+    grid-template-columns:
+      1fr !important;
+  }
+
+  .image-upload-area {
+    grid-template-columns:
+      1fr !important;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  /*
+     On small screens the sidebar can be handled
+     by the existing sidebar component.
+  */
+
+  .seller-upload-sidebar {
+    width: 0;
+
+    overflow: visible;
+  }
+
+  .seller-upload-main {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .upload-product-page {
+    padding: 18px 12px 45px;
+  }
+
+  .upload-heading h1 {
+    font-size: 24px;
+  }
+
+  .upload-heading-icon {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+  }
+
+  .approval-box {
+    align-items: flex-start;
+  }
+
+  .product-form-grid,
+  .inventory-form-grid,
+  .delivery-grid {
+    padding: 16px !important;
+  }
+
+  .upload-section-title {
+    padding: 15px 16px;
+  }
+
+  .image-upload-area {
+    padding: 16px !important;
+  }
+
+  .upload-actions {
+    flex-direction: column;
+  }
+
+  .upload-cancel-btn,
+  .upload-submit-btn {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .upload-heading {
+    align-items: flex-start;
+  }
+
+  .upload-heading h1 {
+    font-size: 21px;
+  }
+
+  .upload-heading p {
+    font-size: 11px;
+  }
+
+  .approval-box p {
+    font-size: 11px;
+  }
+
+  .image-card {
+    width: 80px;
+    height: 80px;
+  }
+
+}

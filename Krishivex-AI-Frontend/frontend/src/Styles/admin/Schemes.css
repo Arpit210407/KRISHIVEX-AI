@@ -1,0 +1,42 @@
+.schemes-page{
+    padding:25px;
+    background:#f5f7fb;
+}
+
+.scheme-form{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.scheme-form input,
+.scheme-form textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+.scheme-table table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+.scheme-table th{
+    background:#16a34a;
+    color:white;
+}
+
+.scheme-table th,
+.scheme-table td{
+    padding:15px;
+}
+
+.delete-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+}

@@ -1,0 +1,149 @@
+.sidebar{
+    width:270px;
+    min-height:100vh;
+    background:#14532d;
+    color:#fff;
+    position:fixed;
+    top:0;
+    left:0;
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+    z-index:1000;
+    overflow-y:auto;
+}
+
+.sidebar.collapsed{
+    width:90px;
+}
+
+.sidebar-header{
+    padding:20px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon{
+    color:#9FE870;
+    width:28px;
+    height:28px;
+}
+
+.logo h2{
+    margin:0;
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo span{
+    display:block;
+    margin-top:4px;
+    font-size:13px;
+    color:#d1d5db;
+}
+
+.toggle-btn{
+    border:none;
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.sidebar-menu{
+    flex:1;
+    padding:18px 14px;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:15px 18px;
+    margin-bottom:10px;
+    text-decoration:none;
+    color:#fff;
+    border-radius:16px;
+    transition:.25s;
+    font-size:18px;
+    font-weight:600;
+}
+
+.menu-item svg{
+    width:22px;
+    height:22px;
+}
+
+.menu-item:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.menu-item.active{
+    background:#FFC72C;
+    color:#111827;
+    box-shadow:0 10px 25px rgba(255,199,44,.35);
+}
+
+.menu-item.active svg{
+    color:#111827;
+}
+
+.sidebar-footer{
+    padding:18px 14px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.logout-btn{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:15px 18px;
+    color:#fff;
+    text-decoration:none;
+    border-radius:14px;
+    transition:.25s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+.sidebar.collapsed .logo div,
+.sidebar.collapsed .menu-item span,
+.sidebar.collapsed .logout-btn span{
+    display:none;
+}
+
+.sidebar.collapsed .menu-item,
+.sidebar.collapsed .logout-btn{
+    justify-content:center;
+}
+
+@media(max-width:992px){
+
+.sidebar{
+    width:90px;
+}
+
+.sidebar .logo div,
+.sidebar .menu-item span,
+.sidebar .logout-btn span{
+    display:none;
+}
+
+.menu-item,
+.logout-btn{
+    justify-content:center;
+}
+
+}

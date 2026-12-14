@@ -1,0 +1,159 @@
+.export-page{
+
+    padding:30px;
+
+}
+
+.export-header{
+
+    margin-bottom:30px;
+
+}
+
+.export-header h1{
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+.export-header p{
+
+    color:#64748b;
+
+}
+
+.report-select{
+
+    display:flex;
+
+    gap:20px;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.report-select select{
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    font-size:15px;
+
+}
+
+.export-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.export-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+}
+
+.export-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.export-card svg{
+
+    color:#16a34a;
+
+}
+
+.export-card h3{
+
+    margin-top:15px;
+
+}
+
+.export-card span{
+
+    color:#64748b;
+
+}
+
+.export-loading{
+
+    margin-top:30px;
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    color:#16a34a;
+
+    font-weight:600;
+
+}
+
+.success-box{
+
+    margin-top:35px;
+
+    display:flex;
+
+    gap:10px;
+
+    align-items:center;
+
+    background:#dcfce7;
+
+    color:#166534;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+
+@media(max-width:768px){
+
+.export-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.report-select{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+}

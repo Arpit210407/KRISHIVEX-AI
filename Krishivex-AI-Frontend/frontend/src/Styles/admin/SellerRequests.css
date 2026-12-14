@@ -1,0 +1,25 @@
+.seller-request-page{
+    padding:25px;
+    background:#f5f7fb;
+}
+
+.seller-table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+.seller-table th{
+    background:#16a34a;
+    color:white;
+}
+
+.seller-table td,
+.seller-table th{
+    padding:14px;
+    border-bottom:1px solid #ddd;
+}
+
+.seller-table button{
+    margin-right:10px;
+}

@@ -1,0 +1,1378 @@
+/* ==========================================================
+   KRISHIMITRA - ADMIN DASHBOARD
+   Complete Dashboard Styles
+========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+
+/* ==========================================================
+   GLOBAL RESET
+========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #f4f7fb;
+    color: #111827;
+}
+
+
+/* ==========================================================
+   MAIN ADMIN LAYOUT
+   IMPORTANT:
+   Sidebar = 270px
+========================================================== */
+
+.admin-layout {
+    width: 100%;
+    min-height: 100vh;
+    background: #f4f7fb;
+}
+
+
+/* ==========================================================
+   MAIN CONTENT AREA
+========================================================== */
+
+.admin-main {
+    margin-left: 270px;
+    width: calc(100% - 270px);
+    min-height: 100vh;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+
+    background: #f4f7fb;
+}
+
+
+/* ==========================================================
+   ADMIN CONTENT
+========================================================== */
+
+.admin-content {
+    width: 100%;
+
+    padding: 28px 32px 40px;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   DASHBOARD CONTAINER
+========================================================== */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   DASHBOARD HEADER
+========================================================== */
+
+.dashboard-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #0f172a;
+
+    line-height: 1.3;
+}
+
+.dashboard-header p {
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   REFRESH BUTTON
+========================================================== */
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #16a34a;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.refresh-btn:hover {
+    background: #15803d;
+
+    transform: translateY(-2px);
+}
+
+.refresh-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ==========================================================
+   ERROR MESSAGE
+========================================================== */
+
+.dashboard-error {
+    width: 100%;
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+
+    padding: 15px 20px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    font-weight: 600;
+
+    border: 1px solid #fecaca;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   LOADER
+========================================================== */
+
+.dashboard-loader {
+    width: 100%;
+
+    min-height: 350px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    color: #64748b;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================================
+   SIMPLE LOADING
+========================================================== */
+
+.loading {
+    width: 100%;
+
+    min-height: 180px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.06);
+
+    margin-bottom: 28px;
+}
+
+
+/* ==========================================================
+   STATISTICS GRID
+========================================================== */
+
+.stats-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================
+   STAT CARD
+========================================================== */
+
+.stat-card {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 118px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    border-left: 4px solid #16a34a;
+
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.06);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.10);
+}
+
+
+/* ==========================================================
+   STAT ICON
+========================================================== */
+
+.stat-icon {
+    width: 62px;
+    height: 62px;
+
+    min-width: 62px;
+
+    border-radius: 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #ffffff;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   STAT INFORMATION
+========================================================== */
+
+.stat-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.stat-info h3 {
+    margin: 0;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.stat-info span {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.3;
+}
+
+
+/* ==========================================================
+   SUPPORT OLD STAT CLASSES
+========================================================== */
+
+.stat-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    min-width: 0;
+}
+
+.stat-title {
+    font-size: 14px;
+
+    color: #6b7280;
+
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.stat-growth {
+    color: #10b981;
+}
+
+
+/* ==========================================================
+   INDIVIDUAL ICON COLORS
+========================================================== */
+
+.users .stat-icon {
+    background:
+        linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+.farmers .stat-icon {
+    background:
+        linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.sellers .stat-icon {
+    background:
+        linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+.products .stat-icon {
+    background:
+        linear-gradient(135deg, #ea580c, #fb923c);
+}
+
+.orders .stat-icon {
+    background:
+        linear-gradient(135deg, #0891b2, #22d3ee);
+}
+
+.revenue .stat-icon {
+    background:
+        linear-gradient(135deg, #059669, #10b981);
+}
+
+.pending .stat-icon {
+    background:
+        linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.delivered .stat-icon {
+    background:
+        linear-gradient(135deg, #059669, #10b981);
+}
+
+.low-stock .stat-icon {
+    background:
+        linear-gradient(135deg, #db2777, #ec4899);
+}
+
+.today .stat-icon {
+    background:
+        linear-gradient(135deg, #4338ca, #6366f1);
+}
+
+
+/* ==========================================================
+   DASHBOARD ROW
+========================================================== */
+
+.dashboard-row {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================
+   CHART GRID
+========================================================== */
+
+.charts-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================
+   CHART CARD
+========================================================== */
+
+.chart-card {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 380px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.07);
+
+    overflow: hidden;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+
+    max-width: 100%;
+
+    max-height: 300px;
+}
+
+
+/* ==========================================================
+   CHART / ACTIVITY BOX
+========================================================== */
+
+.chart-box {
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 350px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.07);
+
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   CARD HEADER
+========================================================== */
+
+.card-header,
+.box-header {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.card-header h2,
+.box-header h3 {
+    font-size: 20px;
+
+    color: #111827;
+
+    font-weight: 600;
+}
+
+.card-header p,
+.box-header p {
+    margin-top: 4px;
+
+    color: #6b7280;
+
+    font-size: 13px;
+}
+
+.card-header span {
+    padding: 6px 14px;
+
+    border-radius: 20px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   REVENUE CHART PLACEHOLDER
+========================================================== */
+
+.chart-placeholder {
+    width: 100%;
+
+    height: 280px;
+
+    border: 2px dashed #dbe5f1;
+
+    border-radius: 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #2563eb;
+
+    background: #fbfdff;
+
+    box-sizing: border-box;
+}
+
+.chart-placeholder span {
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================================
+   ACTIVITY PLACEHOLDER
+========================================================== */
+
+.activity-placeholder {
+    width: 100%;
+
+    min-height: 280px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+.activity-item {
+    width: 100%;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    background: #f8fafc;
+
+    color: #64748b;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   DASHBOARD CONTENT GRID
+========================================================== */
+
+.dashboard-content {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr);
+
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================================
+   DASHBOARD CARD
+========================================================== */
+
+.dashboard-card {
+    width: 100%;
+
+    min-width: 0;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.07);
+}
+
+
+/* ==========================================================
+   TABLE RESPONSIVE
+========================================================== */
+
+.table-responsive {
+    width: 100%;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ==========================================================
+   DASHBOARD TABLE
+========================================================== */
+
+.dashboard-card table {
+    width: 100%;
+
+    min-width: 650px;
+
+    border-collapse: collapse;
+}
+
+.dashboard-card thead {
+    background: #f8fafc;
+}
+
+.dashboard-card thead th {
+    padding: 16px;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    color: #475569;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.dashboard-card tbody td {
+    padding: 16px;
+
+    border-top: 1px solid #eef2f7;
+
+    color: #374151;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+.dashboard-card tbody tr {
+    transition: background 0.25s ease;
+}
+
+.dashboard-card tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* ==========================================================
+   EMPTY STATE
+========================================================== */
+
+.empty {
+    text-align: center;
+
+    padding: 45px;
+
+    color: #94a3b8;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================================
+   STATUS BADGES
+========================================================== */
+
+.status {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 6px 14px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.status.pending {
+    background: #fef3c7;
+
+    color: #b45309;
+}
+
+.status.confirmed {
+    background: #dbeafe;
+
+    color: #1d4ed8;
+}
+
+.status.packed {
+    background: #ede9fe;
+
+    color: #6d28d9;
+}
+
+.status.shipped {
+    background: #cffafe;
+
+    color: #0f766e;
+}
+
+.status.delivered {
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.status.cancelled {
+    background: #fee2e2;
+
+    color: #b91c1c;
+}
+
+
+/* ==========================================================
+   PRODUCTS
+========================================================== */
+
+.product-list {
+    padding: 20px;
+}
+
+.product-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    transition: background 0.25s ease;
+}
+
+.product-item:hover {
+    background: #f8fafc;
+}
+
+.product-item img {
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 14px;
+
+    object-fit: cover;
+
+    background: #f1f5f9;
+
+    flex-shrink: 0;
+}
+
+.product-details {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.product-details h4 {
+    font-size: 16px;
+
+    color: #111827;
+
+    margin-bottom: 5px;
+}
+
+.product-details p {
+    color: #2563eb;
+
+    font-weight: 700;
+
+    margin-bottom: 4px;
+}
+
+.product-details small {
+    color: #64748b;
+}
+
+
+/* ==========================================================
+   SELLERS
+========================================================== */
+
+.seller-list {
+    padding: 20px;
+}
+
+.seller-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    transition: background 0.25s ease;
+}
+
+.seller-item:hover {
+    background: #f8fafc;
+}
+
+.seller-item img {
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    background: #f1f5f9;
+
+    flex-shrink: 0;
+}
+
+.seller-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.seller-info h4 {
+    color: #111827;
+
+    font-size: 16px;
+
+    margin-bottom: 5px;
+}
+
+.seller-info p {
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-bottom: 4px;
+}
+
+.seller-info small {
+    color: #16a34a;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   STOCK BADGE
+========================================================== */
+
+.stock-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 55px;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   FOOTER CARDS
+========================================================== */
+
+.dashboard-footer {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 10px;
+}
+
+.footer-card {
+    min-width: 0;
+
+    padding: 24px;
+
+    border-radius: 18px;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.12);
+
+    transition: transform 0.25s ease;
+}
+
+.footer-card:hover {
+    transform: translateY(-5px);
+}
+
+.footer-card:nth-child(1) {
+    background:
+        linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.footer-card:nth-child(2) {
+    background:
+        linear-gradient(135deg, #10b981, #059669);
+}
+
+.footer-card:nth-child(3) {
+    background:
+        linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.footer-card:nth-child(4) {
+    background:
+        linear-gradient(135deg, #ec4899, #db2777);
+}
+
+.footer-card h3 {
+    font-size: 14px;
+
+    font-weight: 500;
+
+    opacity: 0.9;
+
+    margin-bottom: 12px;
+}
+
+.footer-card h2 {
+    font-size: 30px;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #eef2f7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+
+    border-radius: 30px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+.stat-card,
+.chart-card,
+.dashboard-card,
+.footer-card {
+    animation: fadeUp 0.45s ease;
+}
+
+
+/* ==========================================================
+   LARGE SCREEN
+========================================================== */
+
+@media (max-width: 1400px) {
+
+    .admin-content {
+        padding-left: 28px;
+
+        padding-right: 28px;
+    }
+
+    .stats-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* ==========================================================
+   1200px
+========================================================== */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid,
+    .dashboard-content,
+    .dashboard-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-footer {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================================
+   992px
+========================================================== */
+
+@media (max-width: 992px) {
+
+    .admin-main {
+        margin-left: 270px;
+
+        width: calc(100% - 270px);
+    }
+
+    .admin-content {
+        padding: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* ==========================================================
+   768px
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .admin-main {
+        margin-left: 0;
+
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+    .dashboard-row,
+    .charts-grid,
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-footer {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================================
+   576px
+========================================================== */
+
+@media (max-width: 576px) {
+
+    .admin-content {
+        padding: 16px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-icon {
+        width: 55px;
+
+        height: 55px;
+
+        min-width: 55px;
+
+        border-radius: 14px;
+    }
+
+    .stat-info h3 {
+        font-size: 24px;
+    }
+
+    .stat-info span {
+        font-size: 13px;
+    }
+
+    .chart-card,
+    .chart-box {
+        padding: 18px;
+    }
+
+    .chart-placeholder {
+        height: 240px;
+    }
+
+    .activity-placeholder {
+        min-height: 240px;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+}
+
+
+/* ==========================================================
+   EXTRA SAFETY
+   Prevent Dashboard from going underneath sidebar
+========================================================== */
+
+.admin-layout,
+.admin-main,
+.admin-content,
+.dashboard-container,
+.stats-grid,
+.dashboard-row,
+.charts-grid,
+.dashboard-content,
+.dashboard-footer {
+    max-width: 100%;
+}
+
+.admin-main *,
+.admin-content * {
+    max-width: 100%;
+}
+
+.stat-card,
+.chart-card,
+.chart-box,
+.dashboard-card,
+.footer-card {
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   IMPORTANT:
+   Do NOT use 100vw for dashboard content.
+========================================================== */
+
+.admin-main {
+    overflow-x: hidden;
+}
+
+.table-responsive {
+    max-width: 100%;
+
+    overflow-x: auto;
+}

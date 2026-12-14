@@ -1,0 +1,57 @@
+.profile-page{
+padding:30px;
+}
+
+.profile-card{
+background:white;
+border-radius:18px;
+padding:30px;
+box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+.profile-top{
+display:flex;
+align-items:center;
+gap:25px;
+margin-bottom:35px;
+}
+
+.avatar{
+width:120px;
+height:120px;
+background:#16a34a;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.info-box{
+display:flex;
+align-items:center;
+gap:15px;
+padding:18px;
+background:#f8fafc;
+border-radius:12px;
+}
+
+.info-box svg{
+color:#16a34a;
+}
+
+.info-box h4{
+margin:0;
+font-size:15px;
+}
+
+.info-box span{
+font-size:14px;
+color:#666;
+}

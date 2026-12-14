@@ -1,0 +1,17 @@
+KRISHIVEX-AI DISTRICT YIELD MODEL
+============================================================
+
+Model: RandomForestRegressor
+Target: yield
+
+PERFORMANCE
+------------------------------------------------------------
+train_mae: 2.5628607786141138
+train_rmse: 35.39161064769587
+train_r2: 0.2140055028672131
+test_mae: 18.18747403103723
+test_rmse: 386.9845340020977
+test_r2: 0.002207331815344604
+training_rows: 145051
+testing_rows: 21468
+target: yield
