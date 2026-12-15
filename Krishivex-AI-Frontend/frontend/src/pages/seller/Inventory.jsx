@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import Sidebar from "../../components/seller/Sidebar";
@@ -318,7 +318,7 @@ className="export-btn"
 onClick={exportCSV}
 >
 
-ðŸ“¥ Export
+📥 Export
 
 </button>
 
@@ -349,7 +349,7 @@ onClick={exportCSV}
 </div>
 
 <div className="inventory-card">
-<h2>â‚¹{stats.value.toLocaleString()}</h2>
+<h2>₹{stats.value.toLocaleString()}</h2>
 <p>Inventory Value</p>
 </div>
 
@@ -513,7 +513,7 @@ ID : {product._id.slice(-6)}
 
 <td>
 
-â‚¹{Number(product.price).toLocaleString()}
+₹{Number(product.price).toLocaleString()}
 
 </td>
 
@@ -568,7 +568,7 @@ updateStock(product,-1)
 }
 >
 
-âˆ’
+−
 
 </button>
 
@@ -605,7 +605,7 @@ navigate(`/product/${product._id}`)
 }
 >
 
-ðŸ‘
+👁️
 
 </button>
 
@@ -617,7 +617,7 @@ navigate(`/seller/edit-product/${product._id}`)
 }
 >
 
-âœ
+✏️
 
 </button>
 
@@ -629,7 +629,7 @@ deleteProduct(product._id)
 }
 >
 
-ðŸ—‘
+🗑️
 
 </button>
 

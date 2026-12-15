@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import axios from "axios";
 import Layout from "../components/Layout";
 import "../Styles/YieldAnalysis.css";
@@ -62,22 +62,22 @@ const SEASONS = [
   {
     value: "Kharif",
     label: "Kharif",
-    icon: "ðŸŒ§ï¸",
+    icon: "🌧️",
   },
   {
     value: "Rabi",
     label: "Rabi",
-    icon: "â„ï¸",
+    icon: "❄️",
   },
   {
     value: "Summer",
     label: "Summer",
-    icon: "â˜€ï¸",
+    icon: "☀️",
   },
   {
     value: "Whole Year",
     label: "Whole Year",
-    icon: "ðŸŒ±",
+    icon: "🌱",
   },
 ];
 
@@ -487,7 +487,7 @@ function YieldAnalysis() {
 
           <div className="header-visual">
             <div className="header-circle">
-              ðŸŒ¾
+              🌾
             </div>
           </div>
 
@@ -521,7 +521,7 @@ function YieldAnalysis() {
                 setError("")
               }
             >
-              Ã—
+              ×
             </button>
 
           </div>
@@ -542,7 +542,7 @@ function YieldAnalysis() {
             <div className="card-header">
 
               <div className="card-header-icon">
-                ðŸŒ±
+                🌱
               </div>
 
               <div>
@@ -863,7 +863,7 @@ function YieldAnalysis() {
               <div className="year-info">
 
                 <span>
-                  ðŸ“…
+                  📅
                 </span>
 
                 <div>
@@ -917,7 +917,7 @@ function YieldAnalysis() {
                   ) : (
                     <>
                       <span>
-                        âœ¦
+                        ✦
                       </span>
                       Predict My Yield
                     </>
@@ -942,7 +942,7 @@ function YieldAnalysis() {
                 <div className="result-empty">
 
                   <div className="result-icon">
-                    ðŸŒ¾
+                    🌾
                   </div>
 
                   <span className="result-label">
@@ -964,7 +964,7 @@ function YieldAnalysis() {
                   <div className="farmer-benefit">
 
                     <span>
-                      âœ“
+                      ✓
                     </span>
 
                     <div>
@@ -983,7 +983,7 @@ function YieldAnalysis() {
                   <div className="farmer-benefit">
 
                     <span>
-                      âœ“
+                      ✓
                     </span>
 
                     <div>
@@ -1002,7 +1002,7 @@ function YieldAnalysis() {
                   <div className="farmer-benefit">
 
                     <span>
-                      âœ“
+                      ✓
                     </span>
 
                     <div>
@@ -1029,7 +1029,7 @@ function YieldAnalysis() {
               <div className="result-empty">
 
                 <div className="ai-loader">
-                  âœ¦
+                  ✦
                 </div>
 
                 <span className="result-label">
@@ -1080,7 +1080,7 @@ function YieldAnalysis() {
                   </div>
 
                   <div className="ml-badge">
-                    â— ML
+                    ● ML
                   </div>
 
                 </div>
@@ -1110,7 +1110,7 @@ function YieldAnalysis() {
 
                   <div>
                     <span>
-                      ðŸ“ Location
+                      📍 Location
                     </span>
 
                     <strong>
@@ -1121,7 +1121,7 @@ function YieldAnalysis() {
 
                   <div>
                     <span>
-                      ðŸŒ± Season
+                      🌱 Season
                     </span>
 
                     <strong>
@@ -1131,7 +1131,7 @@ function YieldAnalysis() {
 
                   <div>
                     <span>
-                      ðŸ“ Farm Area
+                      📐 Farm Area
                     </span>
 
                     <strong>
@@ -1146,7 +1146,7 @@ function YieldAnalysis() {
                 <div className="quality-card">
 
                   <div className="quality-icon">
-                    âœ“
+                    ✓
                   </div>
 
                   <div>
@@ -1197,7 +1197,7 @@ function YieldAnalysis() {
                       null && (
                       <div>
                         <span>
-                          Historical Log RÂ²
+                          Historical Log R²
                         </span>
 
                         <strong>
@@ -1215,7 +1215,7 @@ function YieldAnalysis() {
                 <div className="prediction-message">
 
                   <span>
-                    âœ¦
+                    ✦
                   </span>
 
                   <p>
@@ -1233,7 +1233,7 @@ function YieldAnalysis() {
                     setError("");
                   }}
                 >
-                  â† New Prediction
+                  ← New Prediction
                 </button>
 
               </div>
@@ -1250,7 +1250,7 @@ function YieldAnalysis() {
         <div className="yield-footer-note">
 
           <span>
-            ðŸ¤–
+            🤖
           </span>
 
           <p>

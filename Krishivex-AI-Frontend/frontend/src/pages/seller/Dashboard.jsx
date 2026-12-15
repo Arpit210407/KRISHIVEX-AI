@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -489,7 +489,7 @@ function SellerDashboard() {
   const stats = [
     {
       title: "Revenue",
-      value: `â‚¹${displayedRevenue.toLocaleString(
+      value: `₹${displayedRevenue.toLocaleString(
         "en-IN"
       )}`,
       description: "Lifetime earnings",
@@ -531,7 +531,7 @@ function SellerDashboard() {
 
     {
       title: "Balance",
-      value: `â‚¹${availableBalance.toLocaleString(
+      value: `₹${availableBalance.toLocaleString(
         "en-IN"
       )}`,
       description: "Available to withdraw",
@@ -616,7 +616,7 @@ function SellerDashboard() {
               <h1>
                 Welcome, {sellerName}
                 <span className="welcome-wave">
-                  ðŸ‘‹
+                  👋
                 </span>
               </h1>
 
@@ -742,7 +742,7 @@ function SellerDashboard() {
 
                 <div className="panel-revenue">
                   <strong>
-                    â‚¹
+                    ₹
                     {displayedRevenue.toLocaleString(
                       "en-IN"
                     )}
@@ -953,7 +953,7 @@ function SellerDashboard() {
                   </div>
 
                   <strong>
-                    â‚¹0
+                    ₹0
                   </strong>
 
                 </div>
@@ -1029,7 +1029,7 @@ function SellerDashboard() {
                   </div>
 
                   <strong>
-                    â‚¹
+                    ₹
                     {availableBalance.toLocaleString(
                       "en-IN"
                     )}
@@ -1167,7 +1167,7 @@ function SellerDashboard() {
                           </span>
 
                           <strong className="order-amount">
-                            â‚¹
+                            ₹
                             {amount.toLocaleString(
                               "en-IN"
                             )}
@@ -1306,7 +1306,7 @@ function SellerDashboard() {
 
 
                           <strong>
-                            â‚¹
+                            ₹
                             {Number(
                               product?.price ||
                                 0

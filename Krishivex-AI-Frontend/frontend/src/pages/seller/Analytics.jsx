@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "../../components/seller/Sidebar";
 import Navbar from "../../components/seller/Navbar";
 import api from "../../services/api";
@@ -78,7 +78,7 @@ function Analytics() {
               </div>
 
               <div className="analytics-card">
-                <h2>â‚¹{stats.totalRevenue}</h2>
+                <h2>₹{stats.totalRevenue}</h2>
                 <p>Total Revenue</p>
               </div>
 
